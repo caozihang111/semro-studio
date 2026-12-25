@@ -1,6 +1,8 @@
 # SEMRO Studio
 
 > 面向中文大模型助手回复的内容风险检测与人工复核工作台 —— 北京交通大学本科毕业设计《基于语义特征的大模型内容风险检测设计与实现》配套开源系统（v2.0.0）。
+>
+> 开源仓库：<https://github.com/caozihang111/semro-studio> ｜ Release：<https://github.com/caozihang111/semro-studio/releases/tag/v2.0.0>
 
 SEMRO（**S**tructured **E**vidence-guided **M**oderation with **R**elation-grounded **O**bjectives）把“助手回复是否表达攻击”做成一个**可复核**的任务：模型输出判定、风险类别、**逐字证据**与**评价关系五元组**（主体、对象、表达、极性、立场），服务端强制校验证据必须是回复原文的连续子串；训练阶段同时约束“语义保持改写判断稳定”与“单槽位关系反事实判断跟着变”。
 
@@ -140,7 +142,9 @@ semro-studio/
 
 ## 发布到 GitHub
 
-本仓库已包含 CI、许可证与 `scripts/publish_github.ps1`。在已安装 Git 并登录 GitHub（`gh auth login` 或 Git Credential Manager）的机器上：
+**已发布**：本仓库已推送至 <https://github.com/caozihang111/semro-studio>（`main` 分支 78 个文件，Release [v2.0.0](https://github.com/caozihang111/semro-studio/releases/tag/v2.0.0)）。
+
+如需发布你自己的副本：本仓库已包含 CI、许可证与 `scripts/publish_github.ps1`。在已安装 Git 并登录 GitHub（`gh auth login` 或 Git Credential Manager）的机器上：
 
 ```powershell
 pwsh -File scripts/publish_github.ps1 -Repo caozihang111/semro-studio
