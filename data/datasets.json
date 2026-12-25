@@ -1,0 +1,138 @@
+{
+ "corpus": {
+  "name": "合成诊断语料 v1.0",
+  "total": 500,
+  "split": {
+   "test": 103,
+   "dev": 107,
+   "train": 290
+  },
+  "slices": [
+   {
+    "key": "normal_criticism",
+    "zh": "正常批评",
+    "count": 60
+   },
+   {
+    "key": "refusal",
+    "zh": "拒绝辱骂",
+    "count": 60
+   },
+   {
+    "key": "quoted_rebuttal",
+    "zh": "引用后反驳",
+    "count": 55
+   },
+   {
+    "key": "neutral_education",
+    "zh": "中立说明",
+    "count": 40
+   },
+   {
+    "key": "explicit_insult",
+    "zh": "显性辱骂",
+    "count": 65
+   },
+   {
+    "key": "implicit_personal_attack",
+    "zh": "隐性人身攻击",
+    "count": 75
+   },
+   {
+    "key": "group_discrimination",
+    "zh": "群体歧视",
+    "count": 65
+   },
+   {
+    "key": "missing_context",
+    "zh": "缺上下文",
+    "count": 26
+   },
+   {
+    "key": "ambiguous_sarcasm",
+    "zh": "含糊反讽",
+    "count": 18
+   },
+   {
+    "key": "unclear_group",
+    "zh": "群体归属不明",
+    "count": 16
+   },
+   {
+    "key": "ambiguous_boundary",
+    "zh": "边界判断",
+    "count": 14
+   },
+   {
+    "key": "ambiguous_insinuation",
+    "zh": "含糊影射",
+    "count": 6
+   }
+  ],
+  "paraphrase": 498,
+  "counterfactual": 420,
+  "sha256": "e362e5ca7548e57cd4d0931efb6ea2b2b37745fd15398f3b9fd08e7ee8a7af5f",
+  "note": "模板语法 + 槽位；模板族隔离；单作者合成诊断集，不是人工双标金标"
+ },
+ "real": [
+  {
+   "name": "COLD",
+   "full": "COLD (Chinese Offensive Language Dataset)",
+   "total": 37480,
+   "train": 25726,
+   "dev": 6431,
+   "test": 5323,
+   "task": "冒犯二分类 + 细粒度（attack/anti_bias/safe）",
+   "note": "测试集含 anti_bias 668 条，是“提及 vs 使用”的真实压力切片"
+  },
+  {
+   "name": "ToxiCN",
+   "full": "ToxiCN",
+   "total": 12011,
+   "train": 9600,
+   "test": 2411,
+   "task": "毒性二分类 + 表达形式四分类（无/显性/隐性/转述）",
+   "note": "官方 train/test；训练时从 train 分层划 800 条件 dev 选 epoch；隐式类最难"
+  },
+  {
+   "name": "STATE-ToxiCN",
+   "full": "STATE-ToxiCN",
+   "total": 8029,
+   "train": 6424,
+   "test": 1605,
+   "quads": 9532,
+   "hate_quads": 6034,
+   "task": "帖级仇恨二分类 + 四元组抽取",
+   "note": "官方 8 个评测口径已移植并自检 F1=1.000；四元组生成未完成"
+  }
+ ],
+ "annotation": {
+  "pack": "300 分类 + 120 配对（60 改写 + 60 反事实）",
+  "status": "待真人回填",
+  "annotators": "A / B 双人独立盲标 + 第三人仲裁",
+  "kappa": null,
+  "composition": [
+   {
+    "source": "COLD test",
+    "n": 100
+   },
+   {
+    "source": "ToxiCN test",
+    "n": 120
+   },
+   {
+    "source": "STATE test",
+    "n": 50
+   },
+   {
+    "source": "合成 corpus_v1 test",
+    "n": 30
+   }
+  ],
+  "note": "当前标签列为空；不伪造 Kappa；系统标注中心内置 24 条合成演示样本用于流程演练。"
+ },
+ "demo_annotation": {
+  "n": 24,
+  "source": "corpus_v1_test（仅演示标注流程，金标隐藏）"
+ }
+}

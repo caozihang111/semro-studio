@@ -1,0 +1,66 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: 单元测试
+        run: python -m unittest discover -s tests -v
+      - name: 端到端自测（演示后端，临时数据库）
+        run: python scripts/selftest.py
+      - name: 数据文件与静态资源完整性
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          root = pathlib.Path('.')
+          for name in ['reports_summary.json', 'datasets.json', 'sample_cases.json', 'example_batch.json', 'demo_pairs.json']:
+              json.loads((root / 'data' / name).read_text(encoding='utf-8'))
+          for rel in ['static/index.html', 'static/app.html', 'static/css/app.css', 'static/css/mobile.css',
+                      'static/js/app.js', 'static/js/app-mobile.js', 'static/manifest.webmanifest', 'static/sw.js',
+                      'static/icons/icon-192.png', 'static/icons/icon-512.png']:
+              assert (root / rel).is_file(), rel
+          print('data & static OK')
+          PY
+      - name: 设计约束检查（前端不引入 emoji 与外部 CDN）
+        run: |
+          python - <<'PY'
+          import pathlib, re, sys
+          bad = []
+          emoji = re.compile('[\U0001F300-\U0001FAFF\u2600-\u27BF]')
+          for p in list(pathlib.Path('static').glob('*.html')) + list(pathlib.Path('static').glob('js/*.js')) + list(pathlib.Path('static').glob('css/*.css')):
+              t = p.read_text(encoding='utf-8')
+              if emoji.search(t):
+                  bad.append(f'emoji in {p}')
+              if re.search(r'https?://(cdn|unpkg|fonts\.googleapis|cdnjs)', t):
+                  bad.append(f'external CDN in {p}')
+          if bad:
+              print('\n'.join(bad)); sys.exit(1)
+          print('design policy OK')
+          PY
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 构建镜像
+        run: docker build -t semro-studio:ci .
+      - name: 冒烟测试容器健康检查
+        run: |
+          docker run -d --name semro -p 127.0.0.1:8765:8765 semro-studio:ci
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/api/health && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8765/api/health | grep -q '"ok": true'
+          docker rm -f semro

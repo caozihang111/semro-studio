@@ -1,0 +1,9 @@
+# 可选：仅 B5 主后端需要（基座 Qwen3Guard-Gen-0.6B + PEFT LoRA 适配器）。
+# 版本为作者本机验证组合（CUDA 12.1，Python 3.11）；其他版本请以 docs/MODEL_CARD.md 为准。
+# 权重与适配器不随仓库分发，请自行准备到 SEMRO_RUNTIME 指向的目录。
+torch>=2.1
+transformers==4.51.3
+tokenizers==0.21.1
+peft==0.14.0
+accelerate>=0.30
+safetensors>=0.4

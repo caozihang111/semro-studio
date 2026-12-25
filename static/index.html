@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEMRO Studio · 中文助手回复内容风险检测</title>
+<meta name="description" content="SEMRO Studio：本地可复核的中文助手回复内容风险检测系统（北京交通大学本科毕业设计）">
+<meta name="theme-color" content="#0B2A4A">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-mark"><img src="/static/assets/emblem.png" alt="北京交通大学校徽"></div>
+      <div>
+        <div class="brand-name">SEMRO Studio</div>
+        <div class="brand-sub">北京交通大学 · 本科毕业设计</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="nav-sep">工作台</div>
+      <button data-page="dashboard" class="on">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>总览</span>
+      </button>
+      <button data-page="analyze">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>检测工作台</span>
+      </button>
+      <button data-page="batch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>批量检测</span>
+      </button>
+      <button data-page="consistency">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h9M4 17h9M17 4l3 3-3 3M17 14l3 3-3 3"/></svg><span>一致性检验</span>
+      </button>
+      <button data-page="review">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>复核队列</span>
+      </button>
+      <div class="nav-sep">证据与数据</div>
+      <button data-page="results">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>实验与结果</span>
+      </button>
+      <button data-page="datasets">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg><span>数据集与标注</span>
+      </button>
+      <div class="nav-sep">系统</div>
+      <button data-page="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.3 1a7 7 0 0 0-1.7-1L14.5 3h-5l-.4 2.6a7 7 0 0 0-1.7 1l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 1.7 1l.4 2.6h5l.4-2.6a7 7 0 0 0 1.7-1l2.3 1 2-3.4-2-1.5a7 7 0 0 0 .1-1z"/></svg><span>模型与设置</span>
+      </button>
+      <button data-page="about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>关于与引用</span>
+      </button>
+    </nav>
+    <div class="side-foot">
+      <div>v2.0.0 · 本地推理</div>
+      <div>默认仅监听 127.0.0.1，文本与记录不出本机</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb"><span>SEMRO Studio</span><i>/</i><b id="crumb-page">总览</b></div>
+      <div class="top-right">
+        <a class="btn sm ghost" href="/app" target="_blank" title="打开移动端 App">移动端 App</a>
+        <span class="chip" id="backend-chip">后端：连接中</span>
+        <span class="dot" id="health-dot"></span>
+      </div>
+    </header>
+    <main class="content" id="content">
+      <div class="empty">正在加载…</div>
+    </main>
+    <footer class="foot">
+      SEMRO Studio v2.0.0 · 北京交通大学 计算机科学与技术学院 · 曹梓航（23281035）· 指导教师：郎丛妍<br>
+      说明：本系统为本科毕业设计的研究与教学演示工具，判定与证据均为模型输出，不替代人工审核，不用于生产环境的自动处置。
+    </footer>
+  </div>
+</div>
+
+<div class="drawer-mask" id="drawer-mask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dh"><b id="drawer-title">审核详情</b><button class="close" id="drawer-close" aria-label="关闭">×</button></div>
+  <div class="db" id="drawer-body"></div>
+</aside>
+<div class="toast" id="toast"></div>
+<script src="/static/js/app.js"></script>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }); }
+</script>
+</body>
+</html>

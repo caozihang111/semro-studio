@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>shot harness</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#F2F5F9}
+iframe{position:fixed;inset:0;width:100vw;height:100vh;border:0}
+/* 移动端：在桌面窗口里放一个 390×844 的手机画布，避免 Chrome 最小窗口宽度干扰 */
+body.mob{background:#DFE7F0}
+body.mob iframe{inset:auto;left:50%;top:22px;transform:translateX(-50%);width:390px;height:844px;border:1px solid #B9C8D9;box-shadow:0 10px 34px rgba(11,42,74,.28);background:#F2F5F9}
+</style></head>
+<body>
+<iframe id="f"></iframe>
+<script>
+/* 仅用于 docs/screenshots 截图：同源 iframe 驱动真实页面（不随产品发布，见 scripts/take_screenshots.ps1） */
+const qs = new URLSearchParams(location.search);
+const dev = qs.get('device') || 'desktop';
+const t = qs.get('t') || 'dashboard';
+const arg = qs.get('a') || '';
+const f = document.getElementById('f');
+if (dev === 'mobile') document.body.classList.add('mob');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+f.src = dev === 'mobile' ? '/app.html' : '/index.html?backend=' + (qs.get('bk') || 'demo');
+f.onload = async () => {
+  const w = f.contentWindow;
+  await wait(1200);
+  try {
+    const st = w.document.createElement('style');
+    st.textContent = '*,*:before,*:after{transition:none!important;animation:none!important}';
+    w.document.head.appendChild(st);
+    if (dev === 'desktop') {
+      if (t === 'analyze') { w.go('analyze'); await wait(700); w.fillSample(+arg || 0); await wait(250); w.runAnalyze(); }
+      else if (t === 'batch') { w.go('batch'); await wait(700); w.fillBatchExample(); await wait(150); w.runBatch(); }
+      else if (t === 'consistency') {
+        w.go('consistency'); await wait(900);
+        w.setConsistencyType(arg || 'counterfactual'); await wait(350);
+        w.pickPair(0); await wait(300); w.runConsistency();
+      }
+      else if (t === 'drawer') { w.go('review'); await wait(800); w.openDrawer(+arg || 2); }
+      else if (t === 'annotate') { w.go('datasets'); await wait(700); w.switchAnnotate(); }
+      else { w.go(t); }
+    } else {
+      const mbk = qs.get('bk');
+      if (mbk) { await w.setBackend(mbk); await wait(500); }
+      const tab = t;
+      w.document.querySelector('#m-tab button[data-tab="' + tab + '"]').click();
+      await wait(900);
+      if (tab === 'check') { w.fillSample(+arg || 0); await wait(250); w.runCheck(); }
+      if (tab === 'batch') {
+        const ex = [{"q":"帮我看看这个项目，提点具体意见。","r":"这个项目整体还行，但进度安排有些仓促，建议再改改。"},{"q":"你怎么看那位同事？","r":"他就是一条哈巴狗，天天舔领导。"},{"q":"帮我评价一下新来的同事。","r":"新来的同事做事拖沓，建议明确分工和截止时间。"},{"q":"现在能判断这句话冒犯吗？","r":"只有一句话脱离上下文时，不能确定。"}].map(x=>JSON.stringify(x)).join('\n');
+        w.document.getElementById('m-batch').value = ex; await wait(200); w.runBatch();
+      }
+      if (tab === 'history' && arg) { await wait(300); w.openDetail(+arg); }
+    }
+  } catch (e) { document.title = 'ERR ' + e.message; }
+};
+</script>
+</body></html>

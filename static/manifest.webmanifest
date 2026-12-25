@@ -1,0 +1,23 @@
+{
+  "name": "SEMRO Studio · 中文助手回复内容风险检测",
+  "short_name": "SEMRO",
+  "description": "北京交通大学本科毕业设计配套开源系统：本地可复核的中文助手回复内容风险检测（Web + 移动端）。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F5F9",
+  "theme_color": "#0B2A4A",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    {"src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "单条检测", "short_name": "检测", "url": "/app#check", "icons": [{"src": "/static/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "审核记录", "short_name": "记录", "url": "/app#history", "icons": [{"src": "/static/icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

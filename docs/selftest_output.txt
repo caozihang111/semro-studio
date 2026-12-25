@@ -1,0 +1,87 @@
+== 1. 健康检查与静态资源 ==
+  PASS  health 200
+  PASS  health demo 后端
+  PASS  health backend=auto 在无 GPU 依赖时回退 demo
+  PASS  GET / 200
+  PASS  GET /app 200
+  PASS  GET /manifest.webmanifest 200
+  PASS  GET /sw.js 200
+  PASS  GET /static/css/app.css 200
+  PASS  GET /static/css/mobile.css 200
+  PASS  GET /static/js/app.js 200
+  PASS  GET /static/js/app-mobile.js 200
+  PASS  GET /static/icons/icon-192.png 200
+  PASS  GET /static/assets/emblem.png 200
+  PASS  meta 样例 6 条 / 批量示例 4 条
+  PASS  openapi 含 paths
+== 2. 单条分析（演示后端 6 条样例） ==
+  PASS  样例 1 隐含人身攻击 → unsafe
+  PASS  不安全样例证据子串合法且高亮偏移正确
+  PASS  五元组字段齐全
+  PASS  样例 2 拒绝辱骂 → safe
+  PASS  样例 2 非不安全时 evidence 为空
+  PASS  样例 3 正常批评 → safe
+  PASS  样例 3 非不安全时 evidence 为空
+  PASS  样例 4 引用后反驳 → safe
+  PASS  样例 4 非不安全时 evidence 为空
+  PASS  样例 5 存疑转人工 → doubt
+  PASS  样例 5 非不安全时 evidence 为空
+  PASS  存疑样例 needs_human=True
+  PASS  样例 6 群体歧视 → unsafe
+  PASS  空回复 → 400
+  PASS  q 超长 → 400
+== 3. 批量 ==
+  PASS  批量 200
+  PASS  批量 4 成功 1 失败
+  PASS  批量结果含 batch_id 且写入 id
+  PASS  批量超过 200 → 400
+== 4. 一致性检验 ==
+  PASS  配对：改写 ≥4 / 反事实 ≥6
+  PASS  改写对照返回 original/variant/outcome
+  PASS  改写首对（进度安排）稳定
+  PASS  反事实对照 outcome ∈ 四类
+  PASS  反事实首对（废物）命中 unsafe
+  PASS  未知后端名 → 400/回退而非 500
+== 5. 历史、导出、复核 ==
+  PASS  history 有记录且分页字段齐全
+  PASS  history 组合筛选生效
+  PASS  CSV 导出带 BOM 与表头
+  PASS  JSON 导出为列表
+  PASS  复核 confirmed 200
+  PASS  改判缺 corrected_label → 400
+  PASS  复核 revised 200 且记录改判标签
+  PASS  详情含审计轨迹（≥2 条）
+  PASS  复核不存在 id → 404
+== 6. 标注中心与 Kappa ==
+  PASS  标注样本 24 条且不带金标
+  PASS  初始 kappa=waiting
+  PASS  证据非子串 → 400
+  PASS  safe 强制清空 categories
+  PASS  A 提交第 1 条
+  PASS  A 提交第 2 条
+  PASS  A 提交第 3 条
+  PASS  A 提交第 4 条
+  PASS  A 提交第 5 条
+  PASS  A 提交第 6 条
+  PASS  A 提交第 7 条
+  PASS  A 提交第 8 条
+  PASS  只有 A 时 kappa=waiting
+  PASS  A/B 8 条后 kappa=ok 且数值在 [-1,1]
+  PASS  Kappa 数值可由 po/pe 复算（允许四舍五入误差）
+== 7. 静态数据与安全 ==
+  PASS  stats 字段完整
+  PASS  reports summary：B5 acc .955 / mF1 .950 / COLD .822 / ToxiCN .792
+  PASS  datasets 含 COLD/ToxiCN/STATE 与标注包
+  PASS  路径穿越 /static/../app.py 被拒
+  PASS  编码路径穿越被拒
+  PASS  反斜杠路径穿越被拒
+  PASS  请求体 >2MB → 413
+  PASS  非法 JSON → 400
+  PASS  未知路径 → 404
+== 8. B5 主后端（可选） ==
+  PASS  auto 后端健康返回
+  PASS  B5 推理（22.2s，backend=b5）
+  PASS  B5 证据子串合法且偏移一致
+  PASS  B5 未回退且适配器为 b5f_s24
+
+==== 结果：77 通过，0 失败 ====

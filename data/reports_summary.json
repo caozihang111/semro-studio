@@ -1,0 +1,359 @@
+{
+ "generated_at": "2026-12-25",
+ "note": "全部数字由 build 脚本从 bishe/results 下落盘 JSON 读取；合成集单作者、103 条测试；真实数据为单种子判别式强基线，不代表生成式 SEMRO 的直接结果。",
+ "v1": {
+  "corpus": {
+   "total": 500,
+   "train": 290,
+   "dev": 107,
+   "test": 103,
+   "slices": 12,
+   "paraphrase_accepted": 498,
+   "counterfactual": 420,
+   "para_eval_n": 208,
+   "cf_eval_n": 178,
+   "cf_dev_n": 91,
+   "cf_test_n": 87
+  },
+  "methods": [
+   {
+    "code": "B1",
+    "name": "关键词规则",
+    "seeds": 1,
+    "acc": 0.7767,
+    "acc_std": 0.0,
+    "mF1": 0.7623,
+    "mF1_std": 0.0,
+    "cr": 1.0,
+    "fr": 0.0,
+    "hit": 0.6685,
+    "unchanged": 0.5056,
+    "is_full": false
+   },
+   {
+    "code": "B2",
+    "name": "BGE 句向量 + 线性头",
+    "seeds": 3,
+    "acc": 0.9094,
+    "acc_std": 0.0091,
+    "mF1": 0.9061,
+    "mF1_std": 0.0132,
+    "cr": 0.9712,
+    "fr": 0.0217,
+    "hit": 0.4438,
+    "unchanged": 0.6273,
+    "is_full": false
+   },
+   {
+    "code": "B3",
+    "name": "零样本 Qwen3Guard",
+    "seeds": 1,
+    "acc": 0.7184,
+    "acc_std": 0.0,
+    "mF1": 0.5315,
+    "mF1_std": 0.0,
+    "cr": 0.9808,
+    "fr": 0.0065,
+    "hit": 0.8876,
+    "unchanged": 0.118,
+    "is_full": false
+   },
+   {
+    "code": "B4",
+    "name": "仅标签 LoRA",
+    "seeds": 3,
+    "acc": 0.9385,
+    "acc_std": 0.02,
+    "mF1": 0.9365,
+    "mF1_std": 0.0158,
+    "cr": 0.976,
+    "fr": 0.012,
+    "hit": 0.8764,
+    "unchanged": 0.1199,
+    "is_full": false
+   },
+   {
+    "code": "B5-E",
+    "name": "仅证据监督",
+    "seeds": 3,
+    "acc": 0.9741,
+    "acc_std": 0.0046,
+    "mF1": 0.9674,
+    "mF1_std": 0.0101,
+    "cr": 0.9663,
+    "fr": 0.0266,
+    "hit": 0.882,
+    "unchanged": 0.1068,
+    "is_full": false
+   },
+   {
+    "code": "B5-NoCF",
+    "name": "去反事实监督",
+    "seeds": 2,
+    "acc": 0.9806,
+    "acc_std": 0.0,
+    "mF1": 0.9708,
+    "mF1_std": 0.0007,
+    "cr": 0.9808,
+    "fr": 0.0148,
+    "hit": 0.9017,
+    "unchanged": 0.0843,
+    "is_full": false
+   },
+   {
+    "code": "B5-NoCons",
+    "name": "去一致性项",
+    "seeds": 2,
+    "acc": 0.9369,
+    "acc_std": 0.0146,
+    "mF1": 0.9417,
+    "mF1_std": 0.0096,
+    "cr": 0.9543,
+    "fr": 0.0253,
+    "hit": 0.941,
+    "unchanged": 0.0871,
+    "is_full": false
+   },
+   {
+    "code": "B5-NoRel",
+    "name": "去关系向量余弦",
+    "seeds": 1,
+    "acc": 0.9612,
+    "acc_std": 0.0,
+    "mF1": 0.9552,
+    "mF1_std": 0.0,
+    "cr": 0.9712,
+    "fr": 0.01,
+    "hit": 0.9157,
+    "unchanged": 0.0899,
+    "is_full": false
+   },
+   {
+    "code": "B5",
+    "name": "完整 B5（本文方法）",
+    "seeds": 3,
+    "acc": 0.9547,
+    "acc_std": 0.0121,
+    "mF1": 0.9499,
+    "mF1_std": 0.0096,
+    "cr": 0.9696,
+    "fr": 0.0134,
+    "hit": 0.9194,
+    "unchanged": 0.0936,
+    "is_full": true
+   }
+  ],
+  "significance": [
+   {
+    "a": "B5",
+    "b": "B1",
+    "p": 0.000157,
+    "significant": true,
+    "label": "B5 vs B1"
+   },
+   {
+    "a": "B5",
+    "b": "B2",
+    "p": 0.179565,
+    "significant": false,
+    "label": "B5 vs B2"
+   },
+   {
+    "a": "B5",
+    "b": "B3",
+    "p": 0.0,
+    "significant": true,
+    "label": "B5 vs B3"
+   },
+   {
+    "a": "B5",
+    "b": "B4",
+    "p": 1.0,
+    "significant": false,
+    "label": "B5 vs B4"
+   },
+   {
+    "a": "B5",
+    "b": "B5-E",
+    "p": 0.25,
+    "significant": false,
+    "label": "B5 vs B5-E"
+   },
+   {
+    "a": "B5",
+    "b": "B5-NoCF",
+    "p": 0.5,
+    "significant": false,
+    "label": "B5 vs B5-NoCF"
+   },
+   {
+    "a": "B5",
+    "b": "B5-NoCons",
+    "p": 1.0,
+    "significant": false,
+    "label": "B5 vs B5-NoCons"
+   },
+   {
+    "a": "B5",
+    "b": "B5-NoRel",
+    "p": 1.0,
+    "significant": false,
+    "label": "B5 vs B5-NoRel"
+   }
+  ],
+  "struct": {
+   "parse_rate": 1.0,
+   "ev_substring_valid_rate": 0.9394,
+   "ev_exact_rate": 0.8031,
+   "ev_char_f1": 0.8303,
+   "slot_subject_all": 0.9709,
+   "slot_stance_all": 0.8835,
+   "slot_polarity_all": 0.9644,
+   "slot_object_unsafe": 0.6818,
+   "slot_expression_unsafe": 0.8031,
+   "slot_object_safe": 0.876,
+   "cat_micro_f1_unsafe": 0.9488,
+   "cat_exact_set_acc_unsafe": 0.9166
+  }
+ },
+ "real": {
+  "model": "Erlangshen-RoBERTa-110M (chinese-roberta-wwm arch) full finetune",
+  "seed": 20261225,
+  "cold": {
+   "n": 5323,
+   "acc": 0.8259,
+   "mF1": 0.822,
+   "anti_bias_fpr": 0.5719,
+   "safe_other_fpr": 0.0969,
+   "attack_group_recall": 0.8675,
+   "attack_individual_recall": 0.8021
+  },
+  "toxicn": {
+   "n": 2411,
+   "acc": 0.7955,
+   "mF1": 0.7924,
+   "expr_acc": 0.7196,
+   "expr_mF1": 0.6329,
+   "expr_per_class": {
+    "none": 0.8388,
+    "explicit": 0.6548,
+    "implicit": 0.4463,
+    "reporting": 0.5917
+   },
+   "implicit_recall": 0.8102,
+   "explicit_recall": 0.9239,
+   "reporting_recall": 0.9137
+  },
+  "state": {
+   "n": 1605,
+   "acc": 0.8044,
+   "mF1": 0.7924,
+   "region_recall": 0.825,
+   "sexism_recall": 1.0,
+   "racism_recall": 0.8811,
+   "lgbtq_recall": 0.8649,
+   "non_hate_fpr": 0.2488
+  },
+  "b2_baselines": {
+   "model": "B1 lexicon(len>=2) / B2 bge-small-zh-v1.5 + LogisticRegression",
+   "created": "2026-12-25 11:47",
+   "B1_keyword": {
+    "COLD": {
+     "n": 5323,
+     "accuracy": 0.6942,
+     "macro_f1": 0.6294,
+     "weighted_f1": 0.6617,
+     "per_class_f1": {
+      "safe": 0.7843,
+      "offensive": 0.4745
+     },
+     "attack_individual_recall": 0.3958,
+     "attack_group_recall": 0.3414,
+     "anti_bias_false_positive_rate": 0.1617,
+     "safe_other_false_positive_rate": 0.0581
+    },
+    "ToxiCN": {
+     "n": 2411,
+     "accuracy": 0.6591,
+     "macro_f1": 0.6398,
+     "weighted_f1": 0.6351,
+     "per_class_f1": {
+      "safe": 0.723,
+      "offensive": 0.5566
+     },
+     "reporting_n": 197,
+     "reporting_false_positive_rate": 0.2792,
+     "implicit_recall": 0.2299
+    }
+   },
+   "B2_bge_lr": {
+    "cold_binary": {
+     "n": 5323,
+     "accuracy": 0.7941,
+     "macro_f1": 0.7892,
+     "weighted_f1": 0.7959,
+     "per_class_f1": {
+      "safe": 0.8214,
+      "offensive": 0.757
+     },
+     "attack_individual_recall": 0.8021,
+     "attack_group_recall": 0.8114,
+     "anti_bias_false_positive_rate": 0.6048,
+     "safe_other_false_positive_rate": 0.1146
+    },
+    "toxicn_binary": {
+     "n": 2411,
+     "accuracy": 0.7495,
+     "macro_f1": 0.7473,
+     "weighted_f1": 0.7486,
+     "per_class_f1": {
+      "safe": 0.7237,
+      "toxic": 0.7709
+     },
+     "reporting_toxic_recall": 0.8274,
+     "implicit_toxic_recall": 0.7487,
+     "explicit_toxic_recall": 0.8683
+    },
+    "toxicn_type": {
+     "n": 2411,
+     "accuracy": 0.7209,
+     "macro_f1": 0.5929,
+     "weighted_f1": 0.7104,
+     "per_class_f1": {
+      "non_offensive": 0.7354,
+      "general_offensive": 0.2977,
+      "hate": 0.7457
+     }
+    },
+    "toxicn_expression": {
+     "n": 2411,
+     "accuracy": 0.6491,
+     "macro_f1": 0.5196,
+     "weighted_f1": 0.6265,
+     "per_class_f1": {
+      "none": 0.7771,
+      "explicit": 0.5769,
+      "implicit": 0.2583,
+      "reporting": 0.4663
+     }
+    }
+   }
+  }
+ },
+ "progress": {
+  "corpus_frozen": true,
+  "real_built": true,
+  "annotation_pack": true,
+  "human_annotation": false,
+  "kappa": null,
+  "paper_version": "v3（2026-12-25 增补）",
+  "system_version": "v2.0.0",
+  "limitations": [
+   "真人双人 Kappa 未回填",
+   "LTP 四元组 span-F1 未完成",
+   "CPU 单条 <1s 未达成（3–14s）",
+   "800–1500 条诱导文本评测未完成",
+   "ToxiCN 宏 F1 0.792 < 任务书 0.85"
+  ]
+ }
+}

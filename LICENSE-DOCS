@@ -1,0 +1,15 @@
+Documentation, diagrams, screenshots and data cards in this repository
+(docs/, data/*.json, README images) are licensed under the Creative Commons
+Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
+
+You are free to share and adapt the material for non-commercial purposes,
+provided you give appropriate credit to the author (Zihang Cao, Beijing
+Jiaotong University) and link to the license. Full text:
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+Exceptions:
+- Source code is licensed under the MIT License (see LICENSE).
+- The Beijing Jiaotong University emblem and wordmark (static/assets/) are the
+  property of Beijing Jiaotong University and are excluded from both licenses.
+- Third-party datasets mentioned in docs/DATA_CARD.md (COLD, ToxiCN,
+  STATE-ToxiCN, Qwen3Guard) remain under their own licenses.

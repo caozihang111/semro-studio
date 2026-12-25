@@ -1,0 +1,3 @@
+# SEMRO Studio 演示后端与全部界面功能只依赖 Python 3.10+ 标准库，无需安装任何第三方包。
+# （本文件留作占位，便于依赖扫描器识别项目入口。）
+# B5 主后端所需可选依赖见 requirements-optional.txt 与 docs/MODEL_CARD.md。

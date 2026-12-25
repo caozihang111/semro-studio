@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# 运行时数据（含审核文本与数据库）
+runtime/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# 模型与权重（体积大且不随仓库分发）
+models/
+*.safetensors
+*.bin
+*.gguf
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.idea/
+.vscode/
+
+# 本地临时
+*.log
+/tmp/
+dist/
+build/

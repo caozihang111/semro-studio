@@ -1,0 +1,16 @@
+services:
+  semro-studio:
+    build: .
+    image: semro-studio:2.0.0
+    container_name: semro-studio
+    ports:
+      - "127.0.0.1:8765:8765"   # 只绑定宿主机回环地址；如需局域网访问请自行评估并加访问控制
+    environment:
+      SEMRO_BACKEND: demo
+      SEMRO_DB: /data/semro.db
+    volumes:
+      - semro_data:/data
+    restart: unless-stopped
+
+volumes:
+  semro_data:
